@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "groceries",
+    "name": "Groceries",
+    "icon": "ShoppingBasket",
+    "description": "Food, household staples, and everyday shopping.",
+    "order": 1
+  },
+  {
+    "slug": "fashion",
+    "name": "Fashion",
+    "icon": "Shirt",
+    "description": "Clothing, shoes, and fabric for the family.",
+    "order": 2
+  },
+  {
+    "slug": "electronics",
+    "name": "Electronics",
+    "icon": "Smartphone",
+    "description": "Phones, accessories, and small electronics.",
+    "order": 3
+  },
+  {
+    "slug": "beauty",
+    "name": "Beauty and salons",
+    "icon": "Scissors",
+    "description": "Cosmetics, hair, and personal care.",
+    "order": 4
+  },
+  {
+    "slug": "dining",
+    "name": "Food and drink",
+    "icon": "UtensilsCrossed",
+    "description": "Meals, snacks, and a place to sit down.",
+    "order": 5
+  },
+  {
+    "slug": "entertainment",
+    "name": "Entertainment and leisure",
+    "icon": "Ticket",
+    "description": "Play, shows, and things to do together.",
+    "order": 6
+  },
+  {
+    "slug": "banking",
+    "name": "Banking and money",
+    "icon": "Landmark",
+    "description": "Cash, payments, and everyday money services.",
+    "order": 7
+  },
+  {
+    "slug": "services",
+    "name": "Services and offices",
+    "icon": "Briefcase",
+    "description": "Parcels, copies, and local services.",
+    "order": 8
+  }
+]

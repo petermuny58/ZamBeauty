@@ -1,0 +1,74 @@
+[
+  {
+    "id": "news-christmas-hours",
+    "slug": "december-at-the-shop",
+    "title": "December at the shop",
+    "excerpt": "We are open 8:00 AM to 8:00 PM through the festive weeks. Come and see what is new.",
+    "body": [
+      "ZamBeauty One Stop Shop stays open from 8:00 AM to 8:00 PM. That is the time published on our current site, and we are keeping the same hours through December.",
+      "This news post is a sample announcement so the news page has a featured story. It does not add new hours or a special Christmas closure, because those were not published.",
+      "If you are planning a visit, call or send a WhatsApp message and we will point you in the right direction."
+    ],
+    "image": "/placeholders/news.svg",
+    "publishedAt": "2026-12-10T09:00:00+02:00",
+    "featured": true,
+    "category": "announcement"
+  },
+  {
+    "id": "news-sample-salon",
+    "slug": "sample-new-salon-listing",
+    "title": "How a new shop will appear",
+    "excerpt": "Marigold Salon is a sample listing that shows the new-shop label.",
+    "body": [
+      "The directory is still being prepared. Marigold Salon is not a confirmed tenant. It is a sample card so you can see how a new shop will be marked.",
+      "When the real tenant list is ready, this story will be replaced with a proper welcome."
+    ],
+    "image": "/placeholders/news.svg",
+    "publishedAt": "2026-12-05T09:00:00+02:00",
+    "featured": false,
+    "category": "new-store"
+  },
+  {
+    "id": "news-fun-day",
+    "slug": "family-fun-day-preview",
+    "title": "A sample family day on the calendar",
+    "excerpt": "The events page includes a sample family fun day on Saturday 20 December.",
+    "body": [
+      "Family fun day is sample content. It shows the date, place, and free label the events list will use.",
+      "Confirm any real programme with the shop before you travel."
+    ],
+    "image": "/placeholders/news.svg",
+    "publishedAt": "2026-12-01T09:00:00+02:00",
+    "featured": false,
+    "category": "community"
+  },
+  {
+    "id": "news-hampers",
+    "slug": "sample-hamper-offer",
+    "title": "Sample hamper offer on the promotions page",
+    "excerpt": "Christmas hamper is a sample seasonal offer, not a confirmed price list.",
+    "body": [
+      "The promotions page is built to show badges, prices in kwacha, and a valid-until date.",
+      "The hamper is an example. Ask in store before you rely on a price."
+    ],
+    "image": "/placeholders/news.svg",
+    "publishedAt": "2026-11-20T09:00:00+02:00",
+    "featured": false,
+    "category": "promotion"
+  },
+  {
+    "id": "news-since-2000",
+    "slug": "open-since-2000",
+    "title": "Open since 2000",
+    "excerpt": "ZamBeauty One Stop Shop started operating in 2000 in Lusaka and now welcomes shoppers on Great North Road in Chibombo.",
+    "body": [
+      "We started operating in 2000 in Lusaka, Zambia. Since then, the way people shop for quality products has changed, and we are glad to keep serving shoppers in person.",
+      "You will find us on Great North Road in Chibombo. Good, quality products should be available to everyone, at a price that does not cost an arm and a leg.",
+      "Our goal is to put a smile on your face. Visit us today."
+    ],
+    "image": "/placeholders/news.svg",
+    "publishedAt": "2026-10-01T09:00:00+02:00",
+    "featured": false,
+    "category": "press"
+  }
+]

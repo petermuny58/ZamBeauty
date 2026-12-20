@@ -1,0 +1,324 @@
+import advertsJson from "@/data/adverts.json";
+import catalogueJson from "@/data/catalogue.json";
+import campaignsJson from "@/data/campaigns.json";
+import categoriesJson from "@/data/categories.json";
+import eventsJson from "@/data/events.json";
+import mallJson from "@/data/mall.json";
+import newsJson from "@/data/news.json";
+import packagesJson from "@/data/advertising-packages.json";
+import promotionsJson from "@/data/promotions.json";
+import storesJson from "@/data/stores.json";
+import { getActiveAdverts } from "@/lib/adverts";
+import { getUpcomingEvents } from "@/lib/events";
+import { parseRecord, parseRecords } from "@/lib/parse";
+import { isPromotionActive, sortPromotions } from "@/lib/promotions";
+import {
+  advertSchema,
+  cataloguePhotoSchema,
+  campaignSchema,
+  categorySchema,
+  eventSchema,
+  mallSchema,
+  newsSchema,
+  packageSchema,
+  promotionSchema,
+  storeSchema,
+} from "@/lib/schemas";
+import { uniqueOrThrow } from "@/lib/utils";
+import type {
+  AdPlacement,
+  Advert,
+  AdvertisingPackage,
+  CataloguePhoto,
+  Campaign,
+  Category,
+  MallEvent,
+  MallInfo,
+  NewsPost,
+  Promotion,
+  Store,
+} from "@/types";
+
+function requireRef(
+  file: string,
+  id: string,
+  field: string,
+  value: string,
+  allowed: Set<string>,
+): void {
+  if (!allowed.has(value)) {
+    throw new Error(`${file} record "${id}" field "${field}": unknown reference "${value}"`);
+  }
+}
+
+const mall = parseRecord("data/mall.json", mallSchema, mallJson);
+
+const categories = parseRecords("data/categories.json", categorySchema, categoriesJson).sort(
+  (a, b) => a.order - b.order,
+);
+uniqueOrThrow(
+  "data/categories.json",
+  "slug",
+  categories.map((category) => category.slug),
+);
+
+const categorySlugs = new Set(categories.map((category) => category.slug));
+
+const stores = parseRecords("data/stores.json", storeSchema, storesJson);
+uniqueOrThrow(
+  "data/stores.json",
+  "id",
+  stores.map((store) => store.id),
+);
+uniqueOrThrow(
+  "data/stores.json",
+  "slug",
+  stores.map((store) => store.slug),
+);
+for (const store of stores) {
+  requireRef("data/stores.json", store.id, "category", store.category, categorySlugs);
+  if (store.featured && store.featuredOrder === undefined) {
+    throw new Error(`data/stores.json record "${store.id}" field "featuredOrder": required when featured is true`);
+  }
+}
+
+const storeSlugs = new Set(stores.map((store) => store.slug));
+
+const campaigns = parseRecords("data/campaigns.json", campaignSchema, campaignsJson);
+uniqueOrThrow(
+  "data/campaigns.json",
+  "slug",
+  campaigns.map((campaign) => campaign.slug),
+);
+const campaignSlugs = new Set(campaigns.map((campaign) => campaign.slug));
+
+const promotions = parseRecords("data/promotions.json", promotionSchema, promotionsJson);
+uniqueOrThrow(
+  "data/promotions.json",
+  "id",
+  promotions.map((promotion) => promotion.id),
+);
+uniqueOrThrow(
+  "data/promotions.json",
+  "slug",
+  promotions.map((promotion) => promotion.slug),
+);
+for (const promotion of promotions) {
+  if (promotion.storeSlug) {
+    requireRef("data/promotions.json", promotion.id, "storeSlug", promotion.storeSlug, storeSlugs);
+  }
+  if (promotion.campaignSlug) {
+    requireRef(
+      "data/promotions.json",
+      promotion.id,
+      "campaignSlug",
+      promotion.campaignSlug,
+      campaignSlugs,
+    );
+  }
+  if (promotion.type === "competition" && !promotion.competition) {
+    throw new Error(
+      `data/promotions.json record "${promotion.id}" field "competition": required when type is competition`,
+    );
+  }
+}
+
+const promotionSlugs = new Set(promotions.map((promotion) => promotion.slug));
+
+const events = parseRecords("data/events.json", eventSchema, eventsJson);
+uniqueOrThrow(
+  "data/events.json",
+  "id",
+  events.map((event) => event.id),
+);
+uniqueOrThrow(
+  "data/events.json",
+  "slug",
+  events.map((event) => event.slug),
+);
+for (const event of events) {
+  if (event.storeSlug) {
+    requireRef("data/events.json", event.id, "storeSlug", event.storeSlug, storeSlugs);
+  }
+  if (!event.free && event.price === undefined) {
+    throw new Error(`data/events.json record "${event.id}" field "price": required when the event is paid`);
+  }
+}
+
+const news = parseRecords("data/news.json", newsSchema, newsJson);
+uniqueOrThrow(
+  "data/news.json",
+  "id",
+  news.map((post) => post.id),
+);
+uniqueOrThrow(
+  "data/news.json",
+  "slug",
+  news.map((post) => post.slug),
+);
+
+const adverts = parseRecords("data/adverts.json", advertSchema, advertsJson);
+uniqueOrThrow(
+  "data/adverts.json",
+  "id",
+  adverts.map((advert) => advert.id),
+);
+for (const advert of adverts) {
+  if (advert.storeSlug) {
+    requireRef("data/adverts.json", advert.id, "storeSlug", advert.storeSlug, storeSlugs);
+  }
+  if (advert.promotionSlug) {
+    requireRef("data/adverts.json", advert.id, "promotionSlug", advert.promotionSlug, promotionSlugs);
+  }
+}
+
+const catalogue = parseRecords("data/catalogue.json", cataloguePhotoSchema, catalogueJson);
+uniqueOrThrow(
+  "data/catalogue.json",
+  "id",
+  catalogue.map((photo) => photo.id),
+);
+
+const packages = parseRecords("data/advertising-packages.json", packageSchema, packagesJson);
+uniqueOrThrow(
+  "data/advertising-packages.json",
+  "id",
+  packages.map((item) => item.id),
+);
+
+export function getMall(): MallInfo {
+  return mall;
+}
+
+export function getCategories(): Category[] {
+  return categories;
+}
+
+export function getCategory(slug: string): Category | undefined {
+  return categories.find((category) => category.slug === slug);
+}
+
+export function getStores(): Store[] {
+  return stores;
+}
+
+export function getStore(slug: string): Store | undefined {
+  return stores.find((store) => store.slug === slug);
+}
+
+export function getStoreName(slug: string | null): string {
+  if (!slug) return "ZamBeauty";
+  return getStore(slug)?.name ?? "ZamBeauty";
+}
+
+export function getFeaturedStores(): Store[] {
+  return stores
+    .filter((store) => store.featured)
+    .sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0))
+    .slice(0, 8);
+}
+
+export function countOpenStores(): number {
+  return stores.filter((store) => store.status !== "coming-soon").length;
+}
+
+export function getCategoryCounts(): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const category of categories) counts[category.slug] = 0;
+  for (const store of stores) {
+    counts[store.category] = (counts[store.category] ?? 0) + 1;
+  }
+  return counts;
+}
+
+export function getRelatedStores(store: Store, limit = 4): Store[] {
+  return stores
+    .filter((item) => item.category === store.category && item.slug !== store.slug)
+    .slice(0, limit);
+}
+
+export function getStorePromotions(storeSlug: string, now: Date): Promotion[] {
+  return getActivePromotions(now).filter((promotion) => promotion.storeSlug === storeSlug);
+}
+
+export function getActiveOfferStoreSlugs(now: Date): string[] {
+  const slugs = new Set<string>();
+  for (const promotion of getActivePromotions(now)) {
+    if (promotion.storeSlug) slugs.add(promotion.storeSlug);
+  }
+  return [...slugs];
+}
+
+export function getCampaigns(): Campaign[] {
+  return campaigns;
+}
+
+export function getCampaign(slug: string): Campaign | undefined {
+  return campaigns.find((campaign) => campaign.slug === slug);
+}
+
+export function getPromotions(): Promotion[] {
+  return promotions;
+}
+
+export function getActivePromotions(now: Date): Promotion[] {
+  return sortPromotions(promotions.filter((promotion) => isPromotionActive(promotion, now)));
+}
+
+export function getEvents(): MallEvent[] {
+  return events;
+}
+
+export function getPublicEvents(now: Date): MallEvent[] {
+  return getUpcomingEvents(events, now);
+}
+
+export function getRecentNews(limit: number): NewsPost[] {
+  return [...news]
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+    .slice(0, limit);
+}
+
+export function getNewsPosts(): NewsPost[] {
+  return [...news].sort((a, b) => {
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+  });
+}
+
+export function getNewsPost(slug: string): NewsPost | undefined {
+  return news.find((post) => post.slug === slug);
+}
+
+export function getAdverts(): Advert[] {
+  return adverts;
+}
+
+export function getPlacedAdverts(placement: AdPlacement, now: Date): Advert[] {
+  return getActiveAdverts(adverts, placement, now);
+}
+
+export function getAdvertisingPackages(): AdvertisingPackage[] {
+  return packages;
+}
+
+export function getCatalogue(): CataloguePhoto[] {
+  return catalogue;
+}
+
+export function getLogoPhoto(): CataloguePhoto {
+  const logo = catalogue.find((photo) => photo.role === "logo");
+  if (!logo) throw new Error('data/catalogue.json: missing a record with role "logo"');
+  return logo;
+}
+
+export function getShopPhoto(): CataloguePhoto {
+  const shop = catalogue.find((photo) => photo.role === "shop");
+  if (!shop) throw new Error('data/catalogue.json: missing a record with role "shop"');
+  return shop;
+}
+
+/** Every downloaded photo except the logo, so the price-tag pictures all appear. */
+export function getShelfPhotos(): CataloguePhoto[] {
+  return catalogue.filter((photo) => photo.role !== "logo");
+}

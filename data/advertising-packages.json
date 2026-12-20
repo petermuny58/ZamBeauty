@@ -1,0 +1,39 @@
+[
+  {
+    "id": "pkg-silver",
+    "name": "Silver",
+    "priceZMW": 750,
+    "durationDays": 14,
+    "placements": ["directory-top"],
+    "features": [
+      "14 days on the directory",
+      "One image and a short line of text",
+      "Link to a shop or offer"
+    ]
+  },
+  {
+    "id": "pkg-gold",
+    "name": "Gold",
+    "priceZMW": 1800,
+    "durationDays": 30,
+    "placements": ["home-featured-strip", "promotions-top"],
+    "features": [
+      "30 days on the homepage strip or promotions page",
+      "Priority above silver",
+      "Link to a shop or offer"
+    ],
+    "highlighted": true
+  },
+  {
+    "id": "pkg-platinum",
+    "name": "Platinum",
+    "priceZMW": 3500,
+    "durationDays": 30,
+    "placements": ["home-hero", "directory-pinned"],
+    "features": [
+      "30 days in the homepage hero or a pinned directory spot",
+      "Highest priority",
+      "Image, headline, and call to action"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "christmas-at-zambeauty",
+    "name": "Christmas at ZamBeauty",
+    "description": "A sample December campaign for hampers, family time, and end-of-year offers.",
+    "banner": "/placeholders/promo.svg",
+    "startsAt": "2026-12-01T08:00:00+02:00",
+    "endsAt": "2026-12-31T20:00:00+02:00",
+    "accent": "#D30057"
+  }
+]

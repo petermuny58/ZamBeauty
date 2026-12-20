@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Promotion image placeholder">
+  <rect width="800" height="800" fill="#B8142C"/>
+  <circle cx="400" cy="340" r="140" fill="#F4B400"/>
+  <text x="400" y="620" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="42" font-weight="700">Offer</text>
+</svg>

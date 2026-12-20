@@ -1,0 +1,84 @@
+{
+  "name": "ZamBeauty One Stop Shop",
+  "tagline": "The ZamBeauty one-stop shop experience",
+  "shortAbout": "Good, quality products should be available to everyone, at a price that does not cost an arm and a leg.",
+  "about": [
+    "At ZamBeauty One Stop Shop, we think good and quality products should be available to everyone at a price that does not cost an arm and a leg. We started operating in 2000 in Lusaka, Zambia. Since then, we have seen plenty of changes in the way people approach quality products, and we could not be more excited. Come and check us out in person and discover something new.",
+    "Our goal is to put a smile on your face. Visit us today. We promise you will not regret.",
+    "Just know that we are here for you."
+  ],
+  "vision": "TODO: vision not published on the current site",
+  "address": {
+    "line1": "Great North Road, 10101",
+    "area": "Chibombo",
+    "city": "Chibombo",
+    "country": "Zambia"
+  },
+  "geo": { "lat": -14.65685, "lng": 28.07057 },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ZamBeauty%20One%20Stop%20Shop%20Great%20North%20Road%20Chibombo%20Zambia",
+  "hours": {
+    "weekly": {
+      "mon": { "open": "08:00", "close": "20:00" },
+      "tue": { "open": "08:00", "close": "20:00" },
+      "wed": { "open": "08:00", "close": "20:00" },
+      "thu": { "open": "08:00", "close": "20:00" },
+      "fri": { "open": "08:00", "close": "20:00" },
+      "sat": { "open": "08:00", "close": "20:00" },
+      "sun": { "open": "08:00", "close": "20:00" }
+    }
+  },
+  "phone": "+260974748076",
+  "whatsapp": "260974748076",
+  "email": "TODO: email not published",
+  "social": {},
+  "facilities": [
+    {
+      "label": "Groceries",
+      "icon": "ShoppingBasket",
+      "description": "Everyday food and household shopping under one roof."
+    },
+    {
+      "label": "Stationery",
+      "icon": "Pencil",
+      "description": "School and office stationery."
+    },
+    {
+      "label": "Kitchen and office supplies",
+      "icon": "CookingPot",
+      "description": "Kitchenware and supplies for home and office."
+    },
+    {
+      "label": "Cosmetics",
+      "icon": "Sparkles",
+      "description": "Beauty and personal care products."
+    },
+    {
+      "label": "Garden equipment",
+      "icon": "Flower2",
+      "description": "Tools and supplies for the garden."
+    },
+    {
+      "label": "Gym equipment",
+      "icon": "Dumbbell",
+      "description": "Equipment for home exercise."
+    },
+    {
+      "label": "Toys and decor",
+      "icon": "ToyBrick",
+      "description": "Kids' toys and decorative pieces."
+    },
+    {
+      "label": "Building materials",
+      "icon": "Hammer",
+      "description": "Roofing sheets, tiles, and materials for home projects."
+    }
+  ],
+  "highlights": [
+    { "label": "Open since", "value": "2000" },
+    { "label": "Town", "value": "Chibombo" }
+  ],
+  "advertisingContact": {
+    "whatsapp": "260974748076",
+    "email": "TODO: email not published"
+  }
+}

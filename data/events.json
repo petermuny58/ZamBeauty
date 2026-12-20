@@ -1,0 +1,106 @@
+[
+  {
+    "id": "event-family-fun",
+    "slug": "family-fun-day",
+    "title": "Family fun day",
+    "summary": "A sample Saturday of games and music for families.",
+    "description": [
+      "This is a sample event so the calendar can show a single-day family programme.",
+      "Activities run through the afternoon in the market hall."
+    ],
+    "type": "family",
+    "startsAt": "2026-12-20T10:00:00+02:00",
+    "endsAt": "2026-12-20T16:00:00+02:00",
+    "location": "Market hall",
+    "image": "/placeholders/event.svg",
+    "free": true,
+    "featured": true
+  },
+  {
+    "id": "event-carols",
+    "slug": "christmas-carols",
+    "title": "Christmas carols",
+    "summary": "A sample two-evening carol programme.",
+    "description": [
+      "This sample event runs across two evenings so the site can show a multi-day programme.",
+      "Singing starts in the early evening at Little Stage."
+    ],
+    "type": "seasonal",
+    "startsAt": "2026-12-23T17:00:00+02:00",
+    "endsAt": "2026-12-24T20:00:00+02:00",
+    "location": "Little Stage",
+    "storeSlug": "little-stage",
+    "image": "/placeholders/event.svg",
+    "free": true,
+    "featured": true
+  },
+  {
+    "id": "event-cinema-preview",
+    "slug": "cinema-preview",
+    "title": "Cinema preview morning",
+    "summary": "A sample look at the coming-soon cinema.",
+    "description": [
+      "A sample launch event for Lakeside Cinema before it opens."
+    ],
+    "type": "launch",
+    "startsAt": "2027-01-16T09:00:00+02:00",
+    "endsAt": "2027-01-16T12:00:00+02:00",
+    "location": "First floor, unit B06",
+    "storeSlug": "lakeside-cinema",
+    "image": "/placeholders/event.svg",
+    "free": true,
+    "featured": false
+  },
+  {
+    "id": "event-independence",
+    "slug": "independence-fair",
+    "title": "Independence fair",
+    "summary": "A sample community fair that has already happened.",
+    "description": [
+      "This sample event was on Independence Day and must not appear in the upcoming list."
+    ],
+    "type": "community",
+    "startsAt": "2026-10-24T09:00:00+02:00",
+    "endsAt": "2026-10-24T15:00:00+02:00",
+    "location": "Market hall",
+    "image": "/placeholders/event.svg",
+    "free": true,
+    "featured": false
+  },
+  {
+    "id": "event-braai-workshop",
+    "slug": "braai-workshop",
+    "title": "Braai workshop",
+    "summary": "A sample paid Saturday workshop.",
+    "description": [
+      "A short sample class at Braai Corner. Places are limited in this demo."
+    ],
+    "type": "workshop",
+    "startsAt": "2027-01-17T11:00:00+02:00",
+    "endsAt": "2027-01-17T13:00:00+02:00",
+    "location": "Braai Corner",
+    "storeSlug": "braai-corner",
+    "image": "/placeholders/event.svg",
+    "free": false,
+    "price": 50,
+    "featured": false
+  },
+  {
+    "id": "event-valentine-stage",
+    "slug": "valentine-stage",
+    "title": "Valentine stage night",
+    "summary": "A sample evening show in February.",
+    "description": [
+      "A sample ticketed show so the events list includes a paid entertainment night."
+    ],
+    "type": "entertainment",
+    "startsAt": "2027-02-14T18:00:00+02:00",
+    "endsAt": "2027-02-14T21:00:00+02:00",
+    "location": "Little Stage",
+    "storeSlug": "little-stage",
+    "image": "/placeholders/event.svg",
+    "free": false,
+    "price": 80,
+    "featured": false
+  }
+]

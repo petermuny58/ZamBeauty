@@ -1,46 +1,39 @@
-Generated with [vike.dev/new](https://vike.dev/new) ([version 702](https://www.npmjs.com/package/create-vike/v/0.0.702)) using this command:
+# ZamBeauty One Stop Shop
 
-```sh
-npm create vike@latest --- --react
+Public website for ZamBeauty One Stop Shop on Great North Road in Chibombo. Phase 1 is the marketing site, the shared layout, and the data layer. The interactive directory, offer pages, and advertising pages come later.
+
+## Run it
+
+```bash
+npm install
+npm run dev
 ```
 
-## Contents
+Open http://localhost:3000.
 
-- [Vike](#vike)
-  - [Plus files](#plus-files)
-  - [Routing](#routing)
-  - [SSR](#ssr)
-  - [HTML Streaming](#html-streaming)
+Checks:
 
-## Vike
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-This app is ready to start. It's powered by [Vike](https://vike.dev) and [React](https://react.dev/learn).
+## Folder guide
 
-### Plus files
+- `app/` — pages and routes
+- `components/` — layout, shared UI, and page sections
+- `data/` — all site content as JSON
+- `lib/` — loaders, checks, hours, prices, and phone helpers
+- `content/current-site.md` — facts copied from the current site
+- `public/placeholders/` — local images until real photos are added
 
-[The + files are the interface](https://vike.dev/config) between Vike and your code.
+Components do not import JSON. They use the functions in `lib/data.ts`. A broken record stops the build and names the file, record, and field.
 
-- [`+config.ts`](https://vike.dev/settings) — Settings (e.g. `<title>`)
-- [`+Page.tsx`](https://vike.dev/Page) — The `<Page>` component
-- [`+data.ts`](https://vike.dev/data) — Fetching data (for your `<Page>` component)
-- [`+Layout.tsx`](https://vike.dev/Layout) — The `<Layout>` component (wraps your `<Page>` components)
-- [`+Head.tsx`](https://vike.dev/Head) - Sets `<head>` tags
-- [`/pages/_error/+Page.tsx`](https://vike.dev/error-page) — The error page (rendered when an error occurs)
-- [`+onPageTransitionStart.ts`](https://vike.dev/onPageTransitionStart) and `+onPageTransitionEnd.ts` — For page transition animations
+## Edit content
 
-### Routing
+See `CONTENT_GUIDE.md`. After a JSON change, reload the dev server. Pages that depend on the date refresh about once an hour.
 
-[Vike's built-in router](https://vike.dev/routing) lets you choose between:
+## Still to confirm
 
-- [Filesystem Routing](https://vike.dev/filesystem-routing) (the URL of a page is determined based on where its `+Page.jsx` file is located on the filesystem)
-- [Route Strings](https://vike.dev/route-string)
-- [Route Functions](https://vike.dev/route-function)
-
-### SSR
-
-SSR is enabled by default. You can [disable it](https://vike.dev/ssr) for all or specific pages.
-
-### HTML Streaming
-
-You can [enable/disable HTML streaming](https://vike.dev/stream) for all or specific pages.
-
+Anything marked `TODO:` in `data/mall.json` is a missing fact, not a guess you should publish. The list is also in the Phase 1 report.

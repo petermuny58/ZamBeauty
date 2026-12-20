@@ -1,0 +1,12 @@
+- Brand colours follow a 60-30-10 split: 60% White (`#FFFFFF` background/cards, `#E5E7EB` borders), 30% Crimson Red (`#B8142C` primary / `#8E0E21` dark), and 10% Warm Yellow (`#F4B400` accent with dark ink `#1A1718` text for AA contrast).
+- Published hours “08am–8pm” are applied to every day, because the current site does not name the days.
+- The published phone is also the WhatsApp number, because no separate WhatsApp number was published.
+- The map pin is Chibombo town centre (`-14.65685, 28.07057`), not a confirmed shop pin.
+- The directory phone `+260973284635` is not shown. The Wix number is.
+- Postal code 10101 is included in the street line, because the address model has no postal field.
+- Date-filtered pages use `getSiteNow()` cached for one hour. This Next.js version uses Cache Components, so `export const revalidate` is not the hourly control.
+- Local SVG placeholders are allowed through `images.dangerouslyAllowSVG` so `next/image` can render them.
+- Shop, offer, and event names in `/data` are fictional samples and are labelled as such on the pages.
+- The production URL in `lib/site.ts` is a placeholder until the real domain is confirmed.
+- Shop photos from the current Wix site are stored in `public/catalogue` and shown in full, because the price is printed on the tag in the photo.
+- Client-side store search projects stores into minimal `StoreSearchItem` records via `lib/search.ts` to keep client JavaScript small, and `/public/floorplans/first.svg` was added alongside `ground.svg` to match both floors in `data/stores.json`.
