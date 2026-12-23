@@ -42,7 +42,7 @@ export function ShareButton({ title, text }: { title: string; text: string }) {
       <button
         type="button"
         onClick={onShare}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-dark"
       >
         <Share2 className="size-4" aria-hidden="true" />
         Share

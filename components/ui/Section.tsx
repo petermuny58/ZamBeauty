@@ -29,7 +29,7 @@ export function Section({
             {subtitle ? <p className="mt-2 text-base text-muted">{subtitle}</p> : null}
           </div>
           {href ? (
-            <Link href={href} className="min-h-11 text-sm font-semibold text-secondary">
+            <Link href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">
               {actionLabel}
             </Link>
           ) : null}

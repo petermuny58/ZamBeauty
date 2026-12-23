@@ -6,6 +6,7 @@ import eventsJson from "@/data/events.json";
 import mallJson from "@/data/mall.json";
 import newsJson from "@/data/news.json";
 import packagesJson from "@/data/advertising-packages.json";
+import productsJson from "@/data/products.json";
 import promotionsJson from "@/data/promotions.json";
 import storesJson from "@/data/stores.json";
 import { getActiveAdverts } from "@/lib/adverts";
@@ -21,9 +22,11 @@ import {
   mallSchema,
   newsSchema,
   packageSchema,
+  productSchema,
   promotionSchema,
   storeSchema,
 } from "@/lib/schemas";
+import { SHOW_SAMPLE_DATA } from "@/lib/site";
 import { uniqueOrThrow } from "@/lib/utils";
 import type {
   AdPlacement,
@@ -35,6 +38,7 @@ import type {
   MallEvent,
   MallInfo,
   NewsPost,
+  Product,
   Promotion,
   Store,
 } from "@/types";
@@ -186,6 +190,21 @@ uniqueOrThrow(
   packages.map((item) => item.id),
 );
 
+const products = parseRecords("data/products.json", productSchema, productsJson);
+uniqueOrThrow(
+  "data/products.json",
+  "id",
+  products.map((item) => item.id),
+);
+uniqueOrThrow(
+  "data/products.json",
+  "slug",
+  products.map((item) => item.slug),
+);
+for (const product of products) {
+  requireRef("data/products.json", product.id, "department", product.department, categorySlugs);
+}
+
 export function getMall(): MallInfo {
   return mall;
 }
@@ -270,17 +289,28 @@ export function getEvents(): MallEvent[] {
 }
 
 export function getPublicEvents(now: Date): MallEvent[] {
+  if (!SHOW_SAMPLE_DATA) return [];
   return getUpcomingEvents(events, now);
 }
 
+export function getPublicStores(): Store[] {
+  return SHOW_SAMPLE_DATA ? stores : [];
+}
+
+export function getPublicPromotions(now: Date): Promotion[] {
+  return SHOW_SAMPLE_DATA ? getActivePromotions(now) : [];
+}
+
 export function getRecentNews(limit: number): NewsPost[] {
-  return [...news]
+  const pool = SHOW_SAMPLE_DATA ? news : news.filter((post) => post.id === "news-since-2000");
+  return [...pool]
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .slice(0, limit);
 }
 
 export function getNewsPosts(): NewsPost[] {
-  return [...news].sort((a, b) => {
+  const pool = SHOW_SAMPLE_DATA ? news : news.filter((post) => post.id === "news-since-2000");
+  return [...pool].sort((a, b) => {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
     return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
   });
@@ -321,4 +351,17 @@ export function getShopPhoto(): CataloguePhoto {
 /** Every downloaded photo except the logo, so the price-tag pictures all appear. */
 export function getShelfPhotos(): CataloguePhoto[] {
   return catalogue.filter((photo) => photo.role !== "logo");
+}
+
+/** Curated set of max 16 stock photos with descriptive alt text for the public gallery. */
+export function getCuratedGalleryPhotos(limit = 16): CataloguePhoto[] {
+  return catalogue.filter((photo) => photo.role === "product").slice(0, limit);
+}
+
+export function getProducts(): Product[] {
+  return products;
+}
+
+export function getFeaturedProducts(): Product[] {
+  return products.filter((item) => item.featured);
 }

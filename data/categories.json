@@ -3,6 +3,7 @@
     "slug": "groceries",
     "name": "Groceries",
     "icon": "ShoppingBasket",
+    "image": "/catalogue/351c4a_da86550f957045e1b2a135f89796b092~mv2.jpg",
     "description": "Food, household staples, and everyday shopping.",
     "order": 1
   },
@@ -10,6 +11,7 @@
     "slug": "fashion",
     "name": "Fashion",
     "icon": "Shirt",
+    "image": "/catalogue/351c4a_a0ec43c6dec84ac28676c4d48db08eb1~mv2.jpg",
     "description": "Clothing, shoes, and fabric for the family.",
     "order": 2
   },
@@ -17,6 +19,7 @@
     "slug": "electronics",
     "name": "Electronics",
     "icon": "Smartphone",
+    "image": "/catalogue/351c4a_edf526df4c134f5089d0475c0dfe7d6d~mv2.jpg",
     "description": "Phones, accessories, and small electronics.",
     "order": 3
   },
@@ -24,6 +27,7 @@
     "slug": "beauty",
     "name": "Beauty and salons",
     "icon": "Scissors",
+    "image": "/catalogue/351c4a_452b7ddf658c462ab197d0f99e5151ee~mv2.jpg",
     "description": "Cosmetics, hair, and personal care.",
     "order": 4
   },
@@ -31,6 +35,7 @@
     "slug": "dining",
     "name": "Food and drink",
     "icon": "UtensilsCrossed",
+    "image": "/catalogue/351c4a_8384303ae53b4672944b89273b005d90~mv2.jpg",
     "description": "Meals, snacks, and a place to sit down.",
     "order": 5
   },
@@ -38,6 +43,7 @@
     "slug": "entertainment",
     "name": "Entertainment and leisure",
     "icon": "Ticket",
+    "image": "/catalogue/351c4a_c59603f8b3a74667b34c8e8e119adf69~mv2.jpg",
     "description": "Play, shows, and things to do together.",
     "order": 6
   },
@@ -45,6 +51,7 @@
     "slug": "banking",
     "name": "Banking and money",
     "icon": "Landmark",
+    "image": "/catalogue/351c4a_96d0f5621cd6470085fe0828b5b4a332~mv2.jpg",
     "description": "Cash, payments, and everyday money services.",
     "order": 7
   },
@@ -52,6 +59,7 @@
     "slug": "services",
     "name": "Services and offices",
     "icon": "Briefcase",
+    "image": "/catalogue/351c4a_abe0cd9beae9476887880647a3aa7097~mv2.jpg",
     "description": "Parcels, copies, and local services.",
     "order": 8
   }

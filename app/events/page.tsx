@@ -3,7 +3,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { getMall, getPublicEvents } from "@/lib/data";
 import { formatMonth } from "@/lib/format";
 import { getSiteNow } from "@/lib/now";
@@ -64,10 +63,7 @@ export default async function EventsPage() {
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Events" }]} />
       <Container className="pb-16">
         <h1 className="font-display text-4xl font-bold">Events</h1>
-        <p className="mt-3 max-w-2xl text-muted">Upcoming programmes only. Past events are kept in the data but not shown here.</p>
-        <div className="mt-4">
-          <SampleNote />
-        </div>
+        <p className="mt-3 max-w-2xl text-muted">Upcoming programmes at {mall.name}.</p>
         {groups.length === 0 ? (
           <div className="mt-8">
             <EmptyState title="No upcoming events">When a programme is planned, it will be listed here by month.</EmptyState>

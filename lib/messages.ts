@@ -28,3 +28,11 @@ export function storeWhatsappMessage(mallName: string, storeName: string): strin
 export function storeUpdateWhatsappMessage(mallName: string, storeName: string): string {
   return `Hi ${mallName} management, I would like to request an update for the store listing "${storeName}".`;
 }
+
+export function productWhatsappMessage(mallName: string, productName: string, price: string): string {
+  return `Hi ${mallName}, I saw "${productName}" (${price}) on your website. Is it in stock today?`;
+}
+
+export function rentWhatsappMessage(mallName: string): string {
+  return `Hi ${mallName} management, I would like to enquire about renting a shop unit.`;
+}

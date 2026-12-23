@@ -1,4 +1,5 @@
-- Brand colours follow a 60-30-10 split: 60% White (`#FFFFFF` background/cards, `#E5E7EB` borders), 30% Crimson Red (`#B8142C` primary / `#8E0E21` dark), and 10% Warm Yellow (`#F4B400` accent with dark ink `#1A1718` text for AA contrast).
+- Brand colours follow a white/light-grey base (`#FFFFFF` cards/surfaces, `#F5F6F7` canvas, `#E2E5E9` borders), with brand red (`#B8142C` / `#8E0E21`) reserved for primary buttons, sale badges, and the logo, and warm yellow (`#F4B400`) reserved for price highlights.
+- Sample tenants, events, promotions, and sample news are gated behind `SHOW_SAMPLE_DATA = false` in `lib/site.ts` so the public site only displays confirmed mall details, real products (`data/products.json`), curated shelf photos, and shops for rent.
 - Published hours “08am–8pm” are applied to every day, because the current site does not name the days.
 - The published phone is also the WhatsApp number, because no separate WhatsApp number was published.
 - The map pin is Chibombo town centre (`-14.65685, 28.07057`), not a confirmed shop pin.

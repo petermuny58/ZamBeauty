@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 const variants = {
-  primary: "bg-accent text-ink hover:bg-accent-dark",
-  secondary: "bg-primary text-white hover:bg-primary-dark",
-  ghost: "border border-primary/25 bg-white text-primary hover:bg-primary/5",
+  primary: "bg-primary text-white hover:bg-primary-dark",
+  secondary: "bg-ink text-white hover:bg-secondary-dark",
+  ghost: "border border-line bg-white text-ink hover:bg-paper",
 };
 
 type Variant = keyof typeof variants;

@@ -1,26 +1,34 @@
+import { ProductCatalog } from "@/components/products/ProductCatalog";
 import { PromotionCard } from "@/components/promotions/PromotionCard";
 import { ShelfPhotos } from "@/components/promotions/ShelfPhotos";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { SampleNote } from "@/components/ui/SampleNote";
-import { getActivePromotions, getMall, getShelfPhotos, getStoreName } from "@/lib/data";
+import {
+  getCategories,
+  getCuratedGalleryPhotos,
+  getMall,
+  getProducts,
+  getPublicPromotions,
+} from "@/lib/data";
 import { getSiteNow } from "@/lib/now";
 import { pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { SHOW_SAMPLE_DATA, SITE_URL } from "@/lib/site";
+import { Suspense } from "react";
 
 export const metadata = pageMetadata(
-  "Promotions",
-  "Active sample promotions and real shelf price-tag photos from ZamBeauty One Stop Shop.",
+  "Deals & Stock",
+  "Browse products, prices in kwacha, and curated shelf photos from ZamBeauty One Stop Shop.",
   "/promotions",
 );
 
 export default async function PromotionsPage() {
   const now = await getSiteNow();
-  const promotions = getActivePromotions(now);
-  const photos = getShelfPhotos();
   const mall = getMall();
+  const categories = getCategories();
+  const products = getProducts();
+  const promotions = getPublicPromotions(now);
+  const photos = getCuratedGalleryPhotos(16);
 
   return (
     <>
@@ -28,57 +36,58 @@ export default async function PromotionsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          itemListElement: promotions.map((promotion, index) => ({
+          itemListElement: products.map((product, index) => ({
             "@type": "ListItem",
             position: index + 1,
             item: {
               "@type": "Offer",
-              name: promotion.title,
-              description: promotion.summary,
-              price: promotion.price?.now,
-              priceCurrency: promotion.price ? "ZMW" : undefined,
-              validFrom: promotion.validFrom,
-              validThrough: promotion.validTo,
-              seller: {
-                "@type": "Organization",
-                name: promotion.storeSlug ? getStoreName(promotion.storeSlug) : mall.name,
-              },
-              url: `${SITE_URL}/promotions`,
+              name: product.name,
+              price: product.price,
+              priceCurrency: "ZMW",
+              seller: { "@type": "Organization", name: mall.name },
+              url: `${SITE_URL}/promotions#product-${product.slug}`,
             },
           })),
         }}
       />
-      <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Promotions" }]} />
+      <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Deals & Stock" }]} />
       <Container className="pb-16">
-        <h1 className="font-display text-4xl font-bold">Promotions</h1>
+        <h1 className="font-display text-4xl font-bold">Deals &amp; in-store stock</h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Active sample deals first, followed by real photos from the shop shelves where the price is printed on the tag.
+          Filter by department or ask about availability on WhatsApp before you visit.
         </p>
-        <div className="mt-4">
-          <SampleNote />
+
+        <div className="mt-8">
+          <Suspense fallback={<p className="text-sm text-muted">Loading products…</p>}>
+            <ProductCatalog
+              products={products}
+              categories={categories}
+              mallName={mall.name}
+              whatsapp={mall.whatsapp}
+            />
+          </Suspense>
         </div>
-        {promotions.length === 0 ? (
-          <div className="mt-8">
-            <EmptyState title="No active promotions">
-              When a shop runs a deal or seasonal special, it will appear here while it is active.
-            </EmptyState>
-          </div>
-        ) : (
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {promotions.map((promotion) => (
-              <li key={promotion.id}>
-                <PromotionCard promotion={promotion} now={now} />
-              </li>
-            ))}
-          </ul>
-        )}
+
+        {SHOW_SAMPLE_DATA && promotions.length > 0 ? (
+          <section className="mt-14">
+            <h2 className="font-display text-3xl font-bold">Featured promotions</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {promotions.map((promotion) => (
+                <li key={promotion.id}>
+                  <PromotionCard promotion={promotion} now={now} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         <section id="shelves" className="mt-14 scroll-mt-24">
           <h2 className="font-display text-3xl font-bold">On the shelves</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            These are photos from the shop. Each price is printed on the tag in the picture, so the amount you see there is the one to use.
+            Curated shelf photos from the shop. Prices are printed on the tags in store.
           </p>
           <div className="mt-6">
-            <ShelfPhotos photos={photos} priorityCount={4} />
+            <ShelfPhotos photos={photos} />
           </div>
         </section>
       </Container>

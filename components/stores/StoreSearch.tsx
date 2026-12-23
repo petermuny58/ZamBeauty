@@ -166,7 +166,7 @@ export function StoreSearch({
         ) : null}
         <button
           type="submit"
-          className="absolute right-1.5 inline-flex min-h-9 items-center rounded-full bg-accent px-3.5 text-xs font-bold text-ink hover:bg-accent-dark"
+          className="absolute right-1.5 inline-flex min-h-9 items-center rounded-full bg-primary px-3.5 text-xs font-bold text-white hover:bg-primary-dark"
         >
           Search
         </button>

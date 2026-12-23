@@ -11,7 +11,7 @@ export function ClickToLoadMap({ lat, lng, title }: { lat: number; lng: number; 
       <button
         type="button"
         onClick={() => setShow(true)}
-        className="flex min-h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-primary/30 bg-primary/5 px-4 text-primary"
+        className="flex min-h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line bg-paper px-4 text-ink"
       >
         <MapPinned className="size-6" aria-hidden="true" />
         <span className="text-base font-semibold">Show map</span>

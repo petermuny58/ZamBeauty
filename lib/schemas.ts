@@ -81,8 +81,22 @@ export const categorySchema = z.object({
   slug: slug,
   name: z.string().min(1),
   icon: icon,
+  image: z.string().min(1).optional(),
   description: z.string().min(1),
   order: z.number().int(),
+});
+
+export const productSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  slug: slug,
+  price: z.number().nonnegative(),
+  wasPrice: z.number().nonnegative().optional(),
+  department: slug,
+  image: z.string().min(1),
+  inStock: z.boolean(),
+  badge: z.string().min(1).optional(),
+  featured: z.boolean().optional(),
 });
 
 export const storeSchema = z.object({

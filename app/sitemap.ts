@@ -1,4 +1,4 @@
-import { getNewsPosts, getStores } from "@/lib/data";
+import { getNewsPosts, getPublicStores } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/news/${post.slug}`,
     lastModified: post.publishedAt,
   }));
-  const stores = getStores().map((store) => ({
+  const stores = getPublicStores().map((store) => ({
     url: `${SITE_URL}/stores/${store.slug}`,
     lastModified: store.updatedAt,
   }));

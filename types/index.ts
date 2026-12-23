@@ -40,8 +40,22 @@ export type Category = {
   slug: string;
   name: string;
   icon: string;
+  image?: string;
   description: string;
   order: number;
+};
+
+export type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  wasPrice?: number;
+  department: string;
+  image: string;
+  inStock: boolean;
+  badge?: string;
+  featured?: boolean;
 };
 
 export type Store = {

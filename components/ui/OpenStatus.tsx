@@ -30,8 +30,8 @@ export function OpenStatus({
   return (
     <span
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold",
-        light ? "bg-white/15 text-white" : "bg-white text-ink",
+        "inline-flex min-h-9 items-center gap-2 rounded-full border border-line px-3 text-xs font-semibold sm:text-sm",
+        light ? "border-white/25 bg-white/15 text-white" : "bg-paper text-ink",
       )}
     >
       <Clock className="size-4 shrink-0" aria-hidden="true" />

@@ -9,7 +9,6 @@ import { Container } from "@/components/ui/Container";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { OpenStatus } from "@/components/ui/OpenStatus";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { ShareButton } from "@/components/ui/ShareButton";
 import {
   getActiveOfferStoreSlugs,
@@ -24,7 +23,7 @@ import { formatZambianPhone, whatsappLink } from "@/lib/format";
 import { DAY_KEYS, DAY_LABELS, resolveHours, todayScheduleLabel } from "@/lib/hours";
 import { storeUpdateWhatsappMessage, storeWhatsappMessage } from "@/lib/messages";
 import { getSiteNow } from "@/lib/now";
-import { SITE_URL } from "@/lib/site";
+import { SHOW_SAMPLE_DATA, SITE_URL } from "@/lib/site";
 import { Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -57,6 +56,7 @@ export async function generateMetadata({ params }: StoreRouteProps): Promise<Met
 }
 
 export default async function StoreProfilePage({ params }: StoreRouteProps) {
+  if (!SHOW_SAMPLE_DATA) notFound();
   const { slug } = await params;
   const store = getStore(slug);
   if (!store) notFound();
@@ -131,8 +131,6 @@ export default async function StoreProfilePage({ params }: StoreRouteProps) {
       />
 
       <Container className="space-y-12 pb-16">
-        <SampleNote />
-
         {/* 2. Header */}
         <section className="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
           <div className="relative h-56 w-full sm:h-72">

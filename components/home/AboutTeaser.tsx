@@ -5,11 +5,9 @@ import type { CataloguePhoto, MallInfo } from "@/types";
 
 export function AboutTeaser({
   mall,
-  storeCount,
   shopPhoto,
 }: {
   mall: MallInfo;
-  storeCount: number;
   shopPhoto: CataloguePhoto;
 }) {
   return (
@@ -22,19 +20,15 @@ export function AboutTeaser({
           width={800}
           height={600}
           sizes="(min-width: 1024px) 40vw, 100vw"
-          className="aspect-[4/3] w-full rounded-2xl object-cover"
+          className="aspect-[4/3] w-full rounded-2xl border border-line object-cover"
         />
         <div>
           <h2 className="font-display text-3xl font-bold">About us</h2>
-          <p className="mt-4 text-base leading-7">{mall.shortAbout}</p>
+          <p className="mt-4 text-base leading-7 text-muted">{mall.shortAbout}</p>
           <ul className="mt-6 grid grid-cols-2 gap-3">
-            <li className="rounded-2xl bg-white p-4">
-              <p className="font-display text-2xl font-bold text-primary">{storeCount}</p>
-              <p className="text-sm text-muted">Sample shop listings</p>
-            </li>
             {mall.highlights?.map((item) => (
-              <li key={item.label} className="rounded-2xl bg-white p-4">
-                <p className="font-display text-2xl font-bold text-primary">{item.value}</p>
+              <li key={item.label} className="rounded-2xl border border-line bg-white p-4">
+                <p className="font-display text-2xl font-bold text-ink">{item.value}</p>
                 <p className="text-sm text-muted">{item.label}</p>
               </li>
             ))}
