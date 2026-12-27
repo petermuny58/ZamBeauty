@@ -16,6 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 import { SHOW_SAMPLE_DATA, SITE_URL } from "@/lib/site";
 import { Suspense } from "react";
 
+
 export const metadata = pageMetadata(
   "Deals & Stock",
   "Browse products, prices in kwacha, and curated shelf photos from ZamBeauty One Stop Shop.",
