@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="News image placeholder">
+  <rect width="1200" height="700" fill="#B8142C"/>
+  <rect x="80" y="80" width="1040" height="540" rx="20" fill="#FFFFFF"/>
+  <text x="120" y="180" fill="#B8142C" font-family="Segoe UI, sans-serif" font-size="48" font-weight="700">News</text>
+</svg>

@@ -1,0 +1,1 @@
+import{di as e}from"./sanity-BB5yQaYW.js";function t(t){let{basePath:n=`/`,tools:r}=t,i=e.create(`/:tool`,t=>{let n=r.find(e=>e.name===t.tool);return n?e.scope(n.name,`/`,n.router):e.create(`/`)});return e.create(n,[e.intents(`/intent`),i])}export{t};

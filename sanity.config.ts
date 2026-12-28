@@ -7,7 +7,7 @@ export default defineConfig({
   name: "zambeauty-studio",
   title: "ZamBeauty Studio",
   basePath: "/studio",
-  projectId: projectId || "missing-project-id",
+  projectId: projectId || ""mxhlyggu"",
   dataset,
   schema: {
     types: schemaTypes,

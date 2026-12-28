@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Shop front placeholder">
+  <rect width="1600" height="900" fill="#B8142C"/>
+  <rect y="620" width="1600" height="280" fill="#8E0E21"/>
+  <circle cx="1280" cy="180" r="90" fill="#F4B400"/>
+  <rect x="180" y="280" width="860" height="420" rx="18" fill="#FFFFFF"/>
+  <rect x="230" y="340" width="180" height="220" fill="#F4B400"/>
+  <rect x="440" y="340" width="180" height="220" fill="#E5E7EB"/>
+  <rect x="650" y="340" width="180" height="220" fill="#B8142C"/>
+  <rect x="860" y="340" width="130" height="360" fill="#1A1718"/>
+  <text x="180" y="250" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="42" font-weight="700">ZamBeauty</text>
+</svg>

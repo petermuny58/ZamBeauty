@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{M_ as t,Mx as n}from"./sanity-BB5yQaYW.js";var e=r(n(),1);function i(){let r=e.use(t);if(!r)throw Error(`PaneLayout: missing context value`);return r}export{i as t};

@@ -1,0 +1,1 @@
+import{jx as e,ub as n}from"./sanity-BB5yQaYW.js";import{t}from"./CommonDateDirection-d9293e62-B3EOnJQA.js";var r=e(),i=n();function a(e){let n=r.c(2),a;return n[0]===e?a=n[1]:(a=i.jsx(t,{...e,direction:`after`,isDateTime:!0}),n[0]=e,n[1]=a),a}export{a as default};

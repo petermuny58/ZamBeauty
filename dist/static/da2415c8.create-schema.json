@@ -1,0 +1,577 @@
+[
+  {
+    "liveEdit": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Active",
+              "value": "active"
+            },
+            {
+              "title": "Archiving",
+              "value": "archiving"
+            },
+            {
+              "title": "Unarchiving",
+              "value": "unarchiving"
+            },
+            {
+              "title": "Archived",
+              "value": "archived"
+            },
+            {
+              "title": "Published",
+              "value": "published"
+            },
+            {
+              "title": "Publishing",
+              "value": "publishing"
+            },
+            {
+              "title": "Scheduled",
+              "value": "scheduled"
+            },
+            {
+              "title": "Scheduling",
+              "value": "scheduling"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "active",
+                  "archiving",
+                  "unarchiving",
+                  "archived",
+                  "published",
+                  "publishing",
+                  "scheduled",
+                  "scheduling"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "description": "Set when an action on the release failed, such as publishing or scheduling.",
+        "fields": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "hidden": true,
+        "name": "error",
+        "type": "object"
+      },
+      {
+        "name": "publishAt",
+        "type": "datetime",
+        "title": "Publish at"
+      },
+      {
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Published at"
+      },
+      {
+        "name": "metadata",
+        "type": "sanity.releaseMetadata"
+      },
+      {
+        "description": "Documents that were in the release when it was published or archived.",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "title": "Document ID"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "hidden": true,
+        "name": "finalDocumentStates",
+        "type": "array",
+        "title": "Final document states"
+      },
+      {
+        "description": "The user who took an action on the release that runs in the background, such as scheduling, unscheduling or publishing.",
+        "hidden": true,
+        "name": "userId",
+        "type": "string",
+        "title": "User ID"
+      }
+    ],
+    "readOnly": true,
+    "preview": {
+      "select": {
+        "title": "metadata.title",
+        "subtitle": "state"
+      }
+    },
+    "name": "system.release",
+    "type": "document",
+    "title": "Release"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "initialValue": "undecided",
+        "options": {
+          "list": [
+            {
+              "title": "ASAP",
+              "value": "asap"
+            },
+            {
+              "title": "At time",
+              "value": "scheduled"
+            },
+            {
+              "title": "Undecided",
+              "value": "undecided"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "asap",
+                  "scheduled",
+                  "undecided"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "releaseType",
+        "type": "string",
+        "title": "Release type"
+      },
+      {
+        "hidden": "conditional",
+        "name": "intendedPublishAt",
+        "type": "datetime",
+        "title": "Intended publish date"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Many documents",
+              "value": "many"
+            },
+            {
+              "title": "One document",
+              "value": "one"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "many",
+                  "one"
+                ]
+              }
+            ]
+          }
+        ],
+        "hidden": true,
+        "name": "cardinality",
+        "type": "string"
+      }
+    ],
+    "name": "sanity.releaseMetadata",
+    "type": "object",
+    "title": "Release metadata"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 2
+              },
+              {
+                "flag": "max",
+                "constraint": 60
+              }
+            ]
+          }
+        ],
+        "description": "Shown on department tiles and menus (e.g. Groceries).",
+        "name": "name",
+        "type": "string",
+        "title": "Category name"
+      },
+      {
+        "options": {
+          "source": "name",
+          "maxLength": 64
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "description": "Tap Generate to fill this automatically from the name.",
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "description": "Clear square photo showing real stock for this department.",
+        "fields": [
+          {
+            "description": "Short description of what is in the photo.",
+            "name": "alt",
+            "type": "string",
+            "title": "Alt text"
+          }
+        ],
+        "name": "image",
+        "type": "image",
+        "title": "Category photo"
+      },
+      {
+        "rows": 2,
+        "description": "Optional one-sentence summary of what shoppers find here.",
+        "name": "description",
+        "type": "text",
+        "title": "Short description"
+      },
+      {
+        "initialValue": 1,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "description": "Lower numbers show first (1, 2, 3...).",
+        "name": "order",
+        "type": "number",
+        "title": "Sort order"
+      }
+    ],
+    "preview": {
+      "select": {
+        "title": "name",
+        "subtitle": "order",
+        "media": "image"
+      }
+    },
+    "name": "category",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 2
+              },
+              {
+                "flag": "max",
+                "constraint": 120
+              }
+            ]
+          }
+        ],
+        "description": "Clear name shoppers will recognise (e.g. Cooking oil 2L).",
+        "name": "name",
+        "type": "string",
+        "title": "Product name"
+      },
+      {
+        "options": {
+          "source": "name",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "description": "Tap Generate to fill this automatically from the product name.",
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "rows": 3,
+        "description": "Short details about size, brand, or what is included.",
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "message": "Every product must have a price of 0 or more before publishing."
+          }
+        ],
+        "description": "Enter numbers only in kwacha (for example: 150 or 99.50).",
+        "name": "price",
+        "type": "number",
+        "title": "Price (ZMW)"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ]
+          }
+        ],
+        "description": "Optional old price to show crossed out on a deal.",
+        "name": "wasPrice",
+        "type": "number",
+        "title": "Previous price (ZMW)"
+      },
+      {
+        "initialValue": true,
+        "description": "Turn off to hide availability or mark as out of stock.",
+        "name": "inStock",
+        "type": "boolean",
+        "title": "In stock (show as available)"
+      },
+      {
+        "initialValue": false,
+        "description": "Turn on to show this item in the Featured deals row on the homepage.",
+        "name": "featured",
+        "type": "boolean",
+        "title": "Featured on homepage"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 20
+              }
+            ]
+          }
+        ],
+        "description": "Optional short red badge (e.g. Deal, Save, New).",
+        "name": "badge",
+        "type": "string",
+        "title": "Badge label"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "message": "Choose a category before publishing this product."
+          }
+        ],
+        "description": "Required. Pick the department this product belongs to.",
+        "to": [
+          {
+            "type": "category"
+          }
+        ],
+        "name": "category",
+        "type": "reference"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "message": "Upload a main product image before publishing."
+          }
+        ],
+        "description": "Required. Clear photo of the product with its alt text filled in.",
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  },
+                  {
+                    "flag": "min",
+                    "constraint": 3
+                  }
+                ],
+                "message": "Add a short alt text description for the main image."
+              }
+            ],
+            "description": "Required. Briefly describe the product for screen readers and slow connections.",
+            "name": "alt",
+            "type": "string",
+            "title": "Alt text"
+          }
+        ],
+        "name": "image",
+        "type": "image",
+        "title": "Main image"
+      },
+      {
+        "description": "Optional additional photos (e.g. price tag close-up or other angles).",
+        "of": [
+          {
+            "options": {
+              "hotspot": true
+            },
+            "fields": [
+              {
+                "description": "Short description of this photo.",
+                "name": "alt",
+                "type": "string",
+                "title": "Alt text"
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "name": "images",
+        "type": "array",
+        "title": "Extra images"
+      }
+    ],
+    "preview": {
+      "select": {
+        "title": "name",
+        "price": "price",
+        "inStock": "inStock",
+        "media": "image"
+      }
+    },
+    "name": "product",
+    "type": "document"
+  }
+]

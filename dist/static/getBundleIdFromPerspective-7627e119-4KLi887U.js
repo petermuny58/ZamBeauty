@@ -1,0 +1,1 @@
+import{In as e,ds as t,ps as n,zu as r}from"./sanity-BB5yQaYW.js";function i(i){return n(i)?`published`:t(i)?`drafts`:e(i)?r(i._id):typeof i==`string`?i:`drafts`}export{i as t};
