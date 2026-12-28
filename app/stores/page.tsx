@@ -27,7 +27,7 @@ export const metadata = pageMetadata(
 export default async function StoresPage() {
   const now = await getSiteNow();
   const mall = getMall();
-  const categories = getCategories();
+  const categories = await getCategories();
   const stores = getPublicStores();
 
   if (!SHOW_SAMPLE_DATA || stores.length === 0) {
@@ -58,7 +58,7 @@ export default async function StoresPage() {
 
   const activeOfferSlugs = new Set(getActiveOfferStoreSlugs(now));
   const items = buildStoreSearchItems(stores, categories, mall.hours, activeOfferSlugs);
-  const categoryCounts = getCategoryCounts();
+  const categoryCounts = await getCategoryCounts();
   const hoursFallback = todayScheduleLabel(mall.hours, now);
 
   return (

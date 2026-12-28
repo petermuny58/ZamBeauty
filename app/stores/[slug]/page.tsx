@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: StoreRouteProps): Promise<Met
   const { slug } = await params;
   const store = getStore(slug);
   if (!store) return { title: "Store" };
-  const category = getCategory(store.category);
+  const category = await getCategory(store.category);
   const mall = getMall();
   const title = category ? `${store.name} – ${category.name}` : store.name;
   return {
@@ -63,7 +63,7 @@ export default async function StoreProfilePage({ params }: StoreRouteProps) {
 
   const now = await getSiteNow();
   const mall = getMall();
-  const category = getCategory(store.category);
+  const category = await getCategory(store.category);
   const resolvedHours = resolveHours(store.hours, mall.hours);
   const hoursFallback = todayScheduleLabel(resolvedHours, now);
   const offers = getStorePromotions(store.slug, now);

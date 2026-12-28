@@ -1,8 +1,4 @@
-import { cacheLife } from "next/cache";
-
-/** Lusaka "now" for date-filtered pages. Refreshes about once an hour. */
+/** Build-time snapshot timestamp for static export (client widgets compute live time after mount). */
 export async function getSiteNow(): Promise<Date> {
-  "use cache";
-  cacheLife({ stale: 3600, revalidate: 3600, expire: 86400 });
   return new Date();
 }

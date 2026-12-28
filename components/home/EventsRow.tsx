@@ -1,5 +1,6 @@
 import { EventCard } from "@/components/events/EventCard";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { HideWhenExpired } from "@/components/ui/HideWhenExpired";
 import { Section } from "@/components/ui/Section";
 import type { MallEvent } from "@/types";
 
@@ -11,9 +12,11 @@ export function EventsRow({ events }: { events: MallEvent[] }) {
       ) : (
         <ul className="grid gap-4 lg:grid-cols-3">
           {events.slice(0, 3).map((event) => (
-            <li key={event.id}>
-              <EventCard event={event} />
-            </li>
+            <HideWhenExpired key={event.id} expiresAt={event.endsAt}>
+              <li>
+                <EventCard event={event} />
+              </li>
+            </HideWhenExpired>
           ))}
         </ul>
       )}

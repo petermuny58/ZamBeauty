@@ -1,5 +1,5 @@
-/** TODO: replace with the confirmed production domain before launch. */
-export const SITE_URL = "https://www.zambeauty.co.zm";
+/** Build-time site URL (set SITE_URL in Cloudflare; defaults to placeholder). */
+export const SITE_URL = (process.env.SITE_URL || "https://www.zambeauty.co.zm").replace(/\/+$/, "");
 
 export const TIME_ZONE = "Africa/Lusaka";
 

@@ -6,6 +6,7 @@ import { NAV_LINKS } from "@/lib/labels";
 import type { Category, MallInfo, Product } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 
 export function Header({
   mall,
@@ -48,7 +49,9 @@ export function Header({
               </Link>
             ))}
           </nav>
-          <MobileNav />
+          <Suspense fallback={null}>
+            <MobileNav />
+          </Suspense>
         </div>
       </div>
 

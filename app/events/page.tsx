@@ -2,6 +2,7 @@ import { EventCard } from "@/components/events/EventCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { HideWhenExpired } from "@/components/ui/HideWhenExpired";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getMall, getPublicEvents } from "@/lib/data";
 import { formatMonth } from "@/lib/format";
@@ -74,9 +75,11 @@ export default async function EventsPage() {
               <h2 className="font-display text-2xl font-bold">{group.month}</h2>
               <ul className="mt-4 grid gap-4">
                 {group.events.map((event) => (
-                  <li key={event.id}>
-                    <EventCard event={event} />
-                  </li>
+                  <HideWhenExpired key={event.id} expiresAt={event.endsAt}>
+                    <li>
+                      <EventCard event={event} />
+                    </li>
+                  </HideWhenExpired>
                 ))}
               </ul>
             </section>

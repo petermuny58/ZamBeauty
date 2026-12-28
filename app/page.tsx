@@ -32,11 +32,11 @@ import { SHOW_SAMPLE_DATA, SITE_URL } from "@/lib/site";
 export default async function HomePage() {
   const now = await getSiteNow();
   const mall = getMall();
-  const categories = getCategories();
+  const categories = await getCategories();
   const hoursFallback = todayScheduleLabel(mall.hours, now);
   const shopPhoto = getShopPhoto();
-  const featuredProducts = getFeaturedProducts();
-  const allProducts = getProducts();
+  const featuredProducts = await getFeaturedProducts();
+  const allProducts = await getProducts();
   const newInProducts = allProducts.filter((item) => !item.featured);
   const galleryPhotos = getCuratedGalleryPhotos(16);
   const recentNews = getRecentNews(3);

@@ -44,8 +44,8 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const now = await getSiteNow();
   const hoursFallback = todayScheduleLabel(mall.hours, now);
-  const products = getProducts();
-  const categories = getCategories();
+  const products = await getProducts();
+  const categories = await getCategories();
 
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable} h-full antialiased`}>

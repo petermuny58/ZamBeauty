@@ -1,5 +1,78 @@
 # Content guide
 
+## Using Sanity Studio on your phone (easiest way)
+
+You do **not** need a computer or coding skills to update products and categories. Everything is done from your phone browser.
+
+### Open the editor
+1. Open your phone browser (Chrome or Safari).
+2. Go to **`https://your-site-address/studio`** (ask your developer for the live address).
+3. Sign in with the Google or email account given to you.
+4. Bookmark this page on your phone so you can open it quickly next time.
+
+> **Tip:** Good lighting helps. Take product photos straight on with the item in the middle before opening the editor.
+
+---
+
+### Add a new product
+1. Tap **Product** in the list.
+2. Tap the **+** (plus) button or **Create**.
+3. **Product name:** type a clear name (for example: `Cooking oil 2L`).
+4. **Slug:** tap the **Generate** button right below the name. Do not type this yourself.
+5. **Description (optional):** add a short line about size, brand, or what is included.
+6. **Price (ZMW):** type numbers only in kwacha (for example: `150` or `99.50`). Do **not** type `K` or commas.
+7. **Previous price (ZMW) (optional):** only fill this in if the item is on special, so the old price appears crossed out.
+8. **In stock:** leave switched **ON** if the item is in the shop today.
+9. **Featured on homepage:** switch **ON** if you want it in the **Featured deals** row on the homepage.
+10. **Badge label (optional):** type a short word like `Deal`, `Save`, or `New`.
+11. **Category (required):** tap to pick the department (for example: `Groceries`). You cannot publish without picking one.
+12. **Main image (required):** tap **Upload**, pick a photo from your phone camera or gallery, then fill in **Alt text** (a short description like `2 litre bottle of cooking oil`).
+13. **Extra images (optional):** upload more photos if you want (such as the shelf price tag).
+14. Tap **Publish** at the bottom. Your website will update within a few seconds (or within the hour if no webhook is enabled).
+
+---
+
+### Edit a product (change price, name, or photo)
+1. Open `/studio` on your phone and tap **Product**.
+2. Tap the product you want to update (use the search icon at the top if there are many items).
+3. Change what you need (for example, tap **Price (ZMW)** and type the new number).
+4. Tap **Publish** at the bottom to save your change live.
+
+> If you change a product and forget to tap **Publish**, shoppers will still see the old version.
+
+---
+
+### Hide a product
+You have two options:
+- **Keep it visible as unavailable:** open the product, switch **In stock** **OFF**, and tap **Publish**.
+- **Remove it from the website completely:** open the product, tap the **`⋯` (three dots)** menu near the **Publish** button, and tap **Unpublish**. It stays safely in Studio so you can publish it again later. (Only tap **Delete** if you never need it again.)
+
+---
+
+### Create a category (department)
+1. Open `/studio` on your phone and tap **Category**.
+2. Tap the **+** (plus) button.
+3. **Category name:** type the department name (for example: `Building materials`).
+4. **Slug:** tap **Generate** right below the name.
+5. **Category photo:** tap **Upload** and choose a clear photo representing that department. Add a short **Alt text** description.
+6. **Short description (optional):** one sentence explaining what shoppers will find.
+7. **Sort order:** enter a number (`1` shows first, `2` shows second, and so on).
+8. Tap **Publish**. The new category will now appear when you add or edit products.
+
+---
+
+### If Publish is greyed out
+Sanity checks three required things before letting a product go live:
+- A **Category** is picked.
+- A **Price (ZMW)** of `0` or more is entered.
+- A **Main image** with **Alt text** is uploaded.
+
+Look for the red message under any missing field, fill it in, and **Publish** will light up.
+
+---
+
+## Editing local JSON files (developer fallback)
+
 Edit the JSON files in `data/`. Keep one record per block and keep the same key order as the examples. Image paths start with `/` and point at files in `public/`.
 
 Slugs are lowercase with hyphens, and each slug is used only once. A `storeSlug`, `campaignSlug`, or `category` must match a record that already exists.

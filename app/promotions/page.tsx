@@ -3,6 +3,7 @@ import { PromotionCard } from "@/components/promotions/PromotionCard";
 import { ShelfPhotos } from "@/components/promotions/ShelfPhotos";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
+import { HideWhenExpired } from "@/components/ui/HideWhenExpired";
 import { JsonLd } from "@/components/ui/JsonLd";
 import {
   getCategories,
@@ -26,8 +27,8 @@ export const metadata = pageMetadata(
 export default async function PromotionsPage() {
   const now = await getSiteNow();
   const mall = getMall();
-  const categories = getCategories();
-  const products = getProducts();
+  const categories = await getCategories();
+  const products = await getProducts();
   const promotions = getPublicPromotions(now);
   const photos = getCuratedGalleryPhotos(16);
 
@@ -74,9 +75,11 @@ export default async function PromotionsPage() {
             <h2 className="font-display text-3xl font-bold">Featured promotions</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {promotions.map((promotion) => (
-                <li key={promotion.id}>
-                  <PromotionCard promotion={promotion} now={now} />
-                </li>
+                <HideWhenExpired key={promotion.id} startsAt={promotion.validFrom} expiresAt={promotion.validTo}>
+                  <li>
+                    <PromotionCard promotion={promotion} now={now} />
+                  </li>
+                </HideWhenExpired>
               ))}
             </ul>
           </section>

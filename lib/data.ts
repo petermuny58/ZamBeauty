@@ -1,3 +1,4 @@
+import { z } from "zod";
 import advertsJson from "@/data/adverts.json";
 import catalogueJson from "@/data/catalogue.json";
 import campaignsJson from "@/data/campaigns.json";
@@ -9,6 +10,7 @@ import packagesJson from "@/data/advertising-packages.json";
 import productsJson from "@/data/products.json";
 import promotionsJson from "@/data/promotions.json";
 import storesJson from "@/data/stores.json";
+import { isIconName } from "@/lib/icon-names";
 import { getActiveAdverts } from "@/lib/adverts";
 import { getUpcomingEvents } from "@/lib/events";
 import { parseRecord, parseRecords } from "@/lib/parse";
@@ -28,6 +30,10 @@ import {
 } from "@/lib/schemas";
 import { SHOW_SAMPLE_DATA } from "@/lib/site";
 import { uniqueOrThrow } from "@/lib/utils";
+import { isSanityConfigured } from "@/sanity/env";
+import { sanityClient } from "@/sanity/lib/client";
+import { sanityImageUrl } from "@/sanity/lib/image";
+import { CATEGORIES_QUERY, PRODUCTS_QUERY } from "@/sanity/lib/queries";
 import type {
   AdPlacement,
   Advert,
@@ -205,16 +211,83 @@ for (const product of products) {
   requireRef("data/products.json", product.id, "department", product.department, categorySlugs);
 }
 
+const sanityImageObjectSchema = z.object({
+  asset: z.object({
+    _ref: z.string().min(1),
+  }),
+  alt: z.string().optional(),
+  hotspot: z.unknown().optional(),
+  crop: z.unknown().optional(),
+});
+
+const sanityCategoryRowSchema = z.object({
+  _id: z.string().min(1),
+  name: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  description: z.string().nullable().optional(),
+  order: z.number().int(),
+  image: sanityImageObjectSchema.nullable().optional(),
+});
+
+const sanityProductRowSchema = z.object({
+  _id: z.string().min(1),
+  name: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  description: z.string().nullable().optional(),
+  price: z.number().nonnegative(),
+  wasPrice: z.number().nonnegative().nullable().optional(),
+  inStock: z.boolean().nullable().optional(),
+  featured: z.boolean().nullable().optional(),
+  badge: z.string().min(1).nullable().optional(),
+  department: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  image: sanityImageObjectSchema,
+  images: z.array(sanityImageObjectSchema).nullable().optional(),
+});
+
 export function getMall(): MallInfo {
   return mall;
 }
 
-export function getCategories(): Category[] {
-  return categories;
+async function fetchSanityCategories(): Promise<Category[]> {
+  if (!sanityClient) {
+    throw new Error("Sanity client is not initialised.");
+  }
+
+  const raw = await sanityClient.fetch<unknown>(CATEGORIES_QUERY);
+  const rows = parseRecords("sanity:category", sanityCategoryRowSchema, raw);
+  uniqueOrThrow(
+    "sanity:category",
+    "slug",
+    rows.map((row) => row.slug),
+  );
+
+  const fallbackIconBySlug = new Map(categories.map((cat) => [cat.slug, cat.icon]));
+
+  return rows.map((row) => {
+    const mappedIcon = fallbackIconBySlug.get(row.slug);
+    const icon = mappedIcon && isIconName(mappedIcon) ? mappedIcon : "ShoppingBasket";
+    const imageUrl = row.image ? sanityImageUrl(row.image, { width: 480, quality: 78 }) : undefined;
+    return parseRecord("sanity:category:mapped", categorySchema, {
+      slug: row.slug,
+      name: row.name,
+      icon,
+      ...(imageUrl ? { image: imageUrl } : {}),
+      description: row.description?.trim() || `${row.name} products at ZamBeauty One Stop Shop.`,
+      order: row.order,
+    });
+  });
 }
 
-export function getCategory(slug: string): Category | undefined {
-  return categories.find((category) => category.slug === slug);
+export async function getCategories(): Promise<Category[]> {
+  if (!isSanityConfigured || !sanityClient) {
+    return categories;
+  }
+  return fetchSanityCategories();
+}
+
+export async function getCategory(slug: string): Promise<Category | undefined> {
+  const list = await getCategories();
+  return list.find((category) => category.slug === slug);
 }
 
 export function getStores(): Store[] {
@@ -241,9 +314,10 @@ export function countOpenStores(): number {
   return stores.filter((store) => store.status !== "coming-soon").length;
 }
 
-export function getCategoryCounts(): Record<string, number> {
+export async function getCategoryCounts(): Promise<Record<string, number>> {
+  const list = await getCategories();
   const counts: Record<string, number> = {};
-  for (const category of categories) counts[category.slug] = 0;
+  for (const category of list) counts[category.slug] = 0;
   for (const store of stores) {
     counts[store.category] = (counts[store.category] ?? 0) + 1;
   }
@@ -358,10 +432,44 @@ export function getCuratedGalleryPhotos(limit = 16): CataloguePhoto[] {
   return catalogue.filter((photo) => photo.role === "product").slice(0, limit);
 }
 
-export function getProducts(): Product[] {
-  return products;
+async function fetchSanityProducts(): Promise<Product[]> {
+  if (!sanityClient) {
+    throw new Error("Sanity client is not initialised.");
+  }
+
+  const raw = await sanityClient.fetch<unknown>(PRODUCTS_QUERY);
+  const rows = parseRecords("sanity:product", sanityProductRowSchema, raw);
+  uniqueOrThrow(
+    "sanity:product",
+    "slug",
+    rows.map((row) => row.slug),
+  );
+
+  return rows.map((row) => {
+    const imageUrl = sanityImageUrl(row.image, { width: 640, quality: 78 });
+    return parseRecord("sanity:product:mapped", productSchema, {
+      id: row._id,
+      name: row.name,
+      slug: row.slug,
+      price: row.price,
+      ...(typeof row.wasPrice === "number" ? { wasPrice: row.wasPrice } : {}),
+      department: row.department,
+      image: imageUrl,
+      inStock: row.inStock ?? true,
+      ...(row.badge ? { badge: row.badge } : {}),
+      featured: row.featured ?? false,
+    });
+  });
 }
 
-export function getFeaturedProducts(): Product[] {
-  return products.filter((item) => item.featured);
+export async function getProducts(): Promise<Product[]> {
+  if (!isSanityConfigured || !sanityClient) {
+    return products;
+  }
+  return fetchSanityProducts();
+}
+
+export async function getFeaturedProducts(): Promise<Product[]> {
+  const list = await getProducts();
+  return list.filter((item) => item.featured);
 }
